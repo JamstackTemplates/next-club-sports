@@ -1,85 +1,98 @@
-# JamstackTemplates Next.js starter
+# Riverside Rovers Sports Club
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js site for a fictitious Brisbane football and netball club. It is a Jamstacks gallery
+template. Orleigh Park is a public landmark. The club, club facilities shown on the schematic,
+fixtures, sponsors and contact details are sample content.
 
-## Build your website
+## Preview locally
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
+Use Node 24 or later.
 
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
+```sh
+npm ci
+npm run dev
+npm run check
+npm start -- --port 3000
+```
 
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+`npm run check` runs content and integration tests, checks types and exports the site to `out/`.
+`npm start` serves the export locally. The deployed site needs only a static file host.
 
-## Pages
-
-| Route | Purpose |
+| Route | Use |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Find a division, see the next match, check key dates and get directions |
+| `/teams/` | Find training times, match days, coaches and availability |
+| `/fixtures/` | Filter the matchday programme by team and venue, or print the current selection |
+| `/join/` | Read the registration steps, fees, discounts and club policies |
+| `/sponsors/` | See current sponsors and compare sponsorship packages |
+| `/contact/` | Send a registration, volunteering, sponsorship or general enquiry |
+| `/404.html` | Find the way back after following an out-of-date link |
 
-## Make it yours
+## Edit the club and season
 
-| File | Owns |
+Page-specific copy lives in `app/page.tsx` and `app/<route>/page.tsx`, in reading order. For example,
+edit `<Hero.Lead>` on Home or `<PageHead.Introduction>` on Contact. Data below is shared across
+pages. Keep IDs stable so team links, filter URLs and fixture anchors continue to work.
+
+| File | Fields to edit |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| `content/business.ts` | `name`, `wordmark`, metadata introduction, public `email`, display `phone`, and international dialling number. Update the public name and description in `site.config.json` too. |
+| `content/club.ts` | `ground` address, directions destination, ferry stop and coordinates, `club.founded`, and `honours` with stable IDs, years and optional details. |
+| `content/divisions.ts` | Division IDs, age bounds and display label, allowed `ageBands`, sport, playing format and description. Netball allows multiple age bands. |
+| `content/teams.ts` | Team ID and division reference, filter `ageBand`, display `ageGroup`, gender, unique shirt number, training sessions, match day, coach and `spots` (`open`, `waitlist`, `full` or `trials`). Use a separate session for each training day. |
+| `content/fixtures.ts` | Match date and kick-off in Brisbane, `round` (`pre-season` or a numeric string), `teamId`, `opponent`, `venue` (`home` or `away`), `ground`, `status`, and optional `note` or `result`. |
+| `content/season.ts` | Season name, first Round 1 date and last round date, clubhouse opening and closing dates and seven weekday intervals, ordered `keyDates`, fee bands and discounts in AUD. |
+| `content/sponsors.ts` | Sponsor ID, name, tier, blurb, `since`, optional `supports` (team ID or `club`), and packages. Set a package's `priceAud` to `null` to show enquiry pricing. |
+| `content/navigation.ts` | Main navigation labels and routes. The sitemap uses the same route list. |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+### Post a result or change a team’s availability
 
-## Appearance and optional local-business features
+1. In `content/fixtures.ts`, find `2027-03-06-div1-men-kingfisher-point-fc`. Set its `status` to
+   `'played'` and add `result: { rovers: 2, opponent: 1 }`. The fixture ID combines the match date,
+   team ID and lower-case, hyphenated opponent name. Update the ID if you reschedule the date.
+2. In `content/teams.ts`, find `u15-boys` and change `spots` from `'full'` to `'waitlist'`.
+3. Run `npm run check` and preview the export. Fixtures shows the 2–1 flip tiles, the U15 shirt tag
+   shows **Waitlist**, and the Home scoreboard skips the completed fixture. To see that last change,
+   set a test browser clock to 6 March 2027 at 14:30 Brisbane time. The next match becomes Over-35s
+   away to Hillcrest Harriers on 7 March at 09:00.
+4. For a postponement, set `status: 'postponed'` and add a `note` about the change. Results belong
+   to played fixtures only. Mini Rovers never record scores and Walking Football has no fixtures.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+Use ISO dates (`YYYY-MM-DD`) and 24-hour times (`HH:MM`). Clubhouse hours are valid on both season
+boundary dates and on the listed weekdays, with closing times exclusive. Hours and training end on
+the same day. The browser refreshes next-fixture, registration and clubhouse displays every minute
+in `Australia/Brisbane`. The static HTML includes all teams, all fixture rows and the hours table.
+Rebuild the export after data changes. Fixture JSON-LD includes the scheduled events upcoming at
+build time.
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+## Design
+
+The site uses Graduate, Jersey 10 and Libre Franklin from Fontsource npm packages. Each package
+ships its font's SIL Open Font License. Colours and textures live in `app/tailwind.input.css`.
+The home page hero is a matched pair of illustrations, `public/hero-light.webp` (Saturday morning)
+and `public/hero-dark.webp` (the same scene under floodlights). Only the one for the visitor's
+theme is downloaded. To use a photo of your own ground instead, replace both files and keep the
+left of each image calm, because the headline sits over it on wide screens. The pennant bunting,
+grass fringe, chalk pitch markings and ticket perforations are CSS classes (`bunting`,
+`grass-top`, `chalk-deco`, `perforated`) in `app/tailwind.input.css`. The club crest, scarves
+and line illustrations are inline SVGs in
+`components/club-art.tsx` and `components/programme-art.tsx`. Replace `app/icon.svg` and
+`public/og.png` if changing the brand. The print layout keeps the crest and fixtures while
+removing decorative artwork and on-screen controls.
 
 ## Public configuration
 
 ```json
 {
-  "name": "Business name",
+  "name": "Riverside Rovers Sports Club",
   "description": "Public description",
-  "domain": "next-business-minimal.jamstacks.net",
-  "timeZone": "America/New_York",
+  "domain": "next-club-sports.jamstacks.net",
+  "timeZone": "Australia/Brisbane",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
 }
 ```
 
-The starter itself leaves domain/timeZone unset. Gallery templates use their folder name plus
-`.jamstacks.net`; customers replace the demo domain with their own. Do not invent canonical URLs when
-the deployed address is unknown.
+Replace the demo hostname with the deployed domain for a customer site.
 
 | Environment variable | Public build-time meaning |
 | --- | --- |
@@ -116,8 +129,8 @@ PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run 
 npm start -- --base /preview --port 3000
 ```
 
-Tests cover config/provisioner compatibility, embed state, content rules, optional opening hours,
-and structured-data escaping. Typecheck uses Next's generated route types.
+Tests cover content validation, Brisbane date boundaries, config and provisioning compatibility, embed
+state and structured data. Typecheck uses Next's generated route types.
 When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
 sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.
 Test light/dark at desktop and mobile widths, keyboard navigation, unknown routes, repeated Contact
@@ -145,22 +158,16 @@ API connection origin. Derive actual directives from the deployed component. Opt
 `frame-src https://www.google.com`. Apply CSP at the host; static export cannot set response headers
 through a running Next.js server. Do not put private credentials into CSP or relax policies blindly.
 
-## Publishing assets and structure
+## Gallery assets
 
-`app/`, `components/`, `content/`, `lib/` and `types/` are the website. `scripts/` includes static
-preview and verification, `tests/` covers customer behavior, and `.github/` supplies deployment.
-`jamstacks/` is removable gallery-only source metadata. Ordinary builds, tests and Pages work after
-it is deleted. To publish a gallery template, create [its manifest](jamstacks/README.md) and capture
-genuine screenshots before running its separate publishing test:
+The `jamstacks/` folder contains the gallery manifest and real light and dark Home captures.
+It can be removed from a customer site. Ordinary checks, builds and Pages do not read it.
+After a fresh normal build, capture and verify:
 
 ```sh
-node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs \
-  --template /path/to/next-type-style --modes light,dark --executable /usr/bin/chromium
+node /path/to/jamstacks.net/tools/template-screenshots/capture.mjs \
+  --template "$PWD" --modes light,dark --executable /usr/bin/chromium
 node --test jamstacks/config.test.mjs
 ```
 
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+After reviewing the gallery template, remove `plan/` and `.claude/skills/` before publishing.

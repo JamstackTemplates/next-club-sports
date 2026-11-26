@@ -1,0 +1,19 @@
+{
+  "name": "Riverside Rovers Sports Club",
+  "description": "Team-colours community sports club in claret and sky, with a knitted bar scarf, teams hung on a dressing-room peg rail, a matchday-programme fixture list with team and home/away filters, registration fees on membership cards and sponsors on pitch-side hoardings.",
+  "tech": "next",
+  "type": "club",
+  "style": "sports",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

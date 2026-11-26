@@ -72,3 +72,27 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## Riverside Rovers content ownership
+
+- `content/business.ts` owns the public club name and contact details. Keep the public name and
+  description in sync with `site.config.json`. `content/club.ts` owns the ground and honours.
+- `content/divisions.ts` and `content/teams.ts` own division affiliations, training and team spots.
+  `content/fixtures.ts` owns kickoff, venue, status, scores and postponement notes. See the README's
+  result and availability edit for the owner workflow.
+- `content/season.ts` owns the registration dates, seasonal clubhouse hours, fees and discounts.
+  `content/sponsors.ts` owns sponsor tiers, supported teams and package prices.
+- `content/validate.ts` validates the collections at build time. `lib/club-calendar.ts` supplies the
+  Brisbane-time behaviour, and `lib/structured-data.ts` builds the club and fixture schema.
+- `components/club-art.tsx` and `components/programme-art.tsx` own the inline illustrations.
+  `content/navigation.ts` owns the shared navigation and sitemap route list.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

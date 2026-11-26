@@ -1,9 +1,10 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Riverside Rovers Sports Club",
+  "description": "Riverside Rovers is a community football and netball club at Orleigh Park, Brisbane, with teams for ages 5 to 75. Fixtures, divisions, fees and 2027 registration.",
+  "domain": "next-club-sports.jamstacks.net",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"
-  }
+  },
+  "timeZone": "Australia/Brisbane"
 }
