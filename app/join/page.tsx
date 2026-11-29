@@ -7,15 +7,17 @@ import { ClosingCall, ClosingLink, Heading, PinnedNote, ProgrammeLink, RuleHeadi
 import { SeasonTape } from '../../components/season-tape';
 import { discounts } from '../../content/season';
 import { calendarDate, earlyBirdDeadline, price } from '../../lib/club-calendar';
+import { business } from '../../content/business';
+import { ground } from '../../content/club';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/join/', 'Join for 2027', 'Find your team, see 2027 fees and come-and-try dates, and send a Riverside Rovers registration enquiry.');
+export const metadata = pageMetadata('/join/', 'Join for 2027', `Find your team, see 2027 fees and come-and-try dates, and send a ${business.wordmark} registration enquiry.`);
 
 export default function JoinPage() {
   return <>
     <PageHead number="03" art={<MiniTicket/>}>
-      <PageHead.Title>Join the Rovers for 2027</PageHead.Title>
-      <PageHead.Introduction>Find your team, come down to Orleigh Park and say hello to the registrar.</PageHead.Introduction>
+      <PageHead.Title>Join the club for 2027</PageHead.Title>
+      <PageHead.Introduction>Find your team, come down to {ground.venue || 'the club'} and say hello to the registrar.</PageHead.Introduction>
       <div className="mt-3 text-accent-ink"><RegistrationStatus className="border-current"/></div>
     </PageHead>
     <section className="wrap pb-10">
@@ -26,7 +28,7 @@ export default function JoinPage() {
           <SetPiece.Copy>Check <a className="underline font-bold" href="#join-dates">key dates</a> and browse <ProgrammeLink href="/teams/">teams and divisions</ProgrammeLink> for age groups, training nights and open spots.</SetPiece.Copy>
         </SetPiece.Position>
         <SetPiece.Position number={2}>
-          <SetPiece.Heading>Come along to Orleigh Park</SetPiece.Heading>
+          <SetPiece.Heading>Come along{ground.venue && ` to ${ground.venue}`}</SetPiece.Heading>
           <SetPiece.Copy>Try a come-and-try day or attend grading for youth and seniors. Bring boots and water.</SetPiece.Copy>
         </SetPiece.Position>
         <SetPiece.Position number={3}>
@@ -73,7 +75,7 @@ export default function JoinPage() {
     </Section>
     <ScarfBand/>
     <ClosingCall>
-      <Heading>Ready to join the Rovers?</Heading>
+      <Heading>Ready to join the club?</Heading>
       <Standfirst><span className="text-[#fff4dd]">Tell the registrar which team or division you’re interested in.</span></Standfirst>
       <ClosingLink href="/contact/">Send a registration enquiry</ClosingLink>
     </ClosingCall>

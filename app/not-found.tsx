@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import { business } from '../content/business';
 import { ArtIcon, Crest } from '../components/club-art';
 import { LostBall } from '../components/programme-art';
 import { SiteLink } from '../components/site-link';
 
 export const metadata: Metadata = {
   title: 'Over the fence and into the river',
-  description: 'Find your way back to Riverside Rovers teams and fixtures.',
+  description: `Find your way back to ${business.wordmark} teams and fixtures.`,
   robots: { index: false, follow: true },
 };
 

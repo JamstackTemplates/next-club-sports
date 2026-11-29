@@ -1,4 +1,4 @@
-import { business } from './business.ts';
+import { business, headline, introduction } from './business.ts';
 import { club, ground, honours } from './club.ts';
 import { ageBands, divisions } from './divisions.ts';
 import { fixtures, fixtureStatuses, fixtureVenues } from './fixtures.ts';
@@ -38,15 +38,17 @@ function index<T extends { id: string }>(name: string, entries: readonly T[]) {
 }
 
 export function validateClub(data: ClubContent = clubContent, year = new Date().getUTCFullYear()) {
-  for (const key of ['name', 'wordmark', 'introduction', 'email', 'phone', 'internationalPhone'] as const) {
-    requireContent(text(data.business[key]), `business.${key}`, 'required');
-  }
+  requireContent(text(data.business.name), 'business.name', 'required');
+  requireContent(text(headline), 'business.headline', 'required');
+  requireContent(text(introduction), 'business.introduction', 'required');
   requireContent(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.business.email), 'business.email', 'enter a valid public email');
-  requireContent(/^\+\d{7,15}$/.test(data.business.internationalPhone), 'business.internationalPhone', 'use international +countrycode format');
-  for (const field of ['name', 'locality', 'region', 'postcode', 'country', 'cityCat', 'mapAddress'] as const) {
-    requireContent(text(data.ground[field]), `ground.${field}`, 'required');
+  requireContent(!data.business.phone || (/^\+?[0-9(). -]{5,32}$/.test(data.business.phone) && data.business.phone.replace(/\D/g, '').length >= 5),
+    'business.phone', 'enter a valid public telephone number');
+  requireContent(!data.ground.country || /^[A-Z]{2}$/.test(data.ground.country), 'ground.country', 'use a two-letter country code');
+  const geo = data.ground.demo;
+  if (geo) {
+    requireContent(Math.abs(geo.latitude) <= 90 && Math.abs(geo.longitude) <= 180, 'ground.geo', 'enter valid latitude and longitude');
   }
-  requireContent(Math.abs(data.ground.latitude) <= 90 && Math.abs(data.ground.longitude) <= 180, 'ground.geo', 'enter valid latitude and longitude');
   requireContent(whole(data.club.founded, 1800, year), 'club.founded', 'enter a valid founding year');
 
   const divisionIndex = index('divisions', data.divisions);

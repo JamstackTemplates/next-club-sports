@@ -1,9 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
+test('setup schedules fill unlisted weekdays and support empty hours', () => {
+  assert.deepEqual(parseOpeningHours(''), DAYS.map(day => ({ day })));
+  const parsed = parseOpeningHours('Tu 07:30–10:00; Fr 15:00–21:00');
+  assert.deepEqual(parsed[1], { day: 'Tuesday', opens: '07:30', closes: '10:00' });
+  assert.deepEqual(parsed[2], { day: 'Wednesday' });
+  assert.deepEqual(parsed[4], { day: 'Friday', opens: '15:00', closes: '21:00' });
+  for (const invalid of ['Tu 07:30', 'Tu 07:30–07:00', 'Tu 07:30–10:00; Tu 10:30–13:00']) {
+    assert.throws(() => parseOpeningHours(invalid), /hours:/);
+  }
+});
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
   assert.equal(at('2026-11-17T14:00:00Z'), 'Open now · until 17:00');

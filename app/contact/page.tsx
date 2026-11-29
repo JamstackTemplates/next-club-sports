@@ -1,4 +1,5 @@
 import { business } from '../../content/business';
+import { hasClubhouseHours } from '../../content/season';
 import { CopyEmail } from '../../components/copy-email';
 import { ArtIcon } from '../../components/club-art';
 import { ClubhouseHours, GroundAddress, PublicContacts } from '../../components/clubhouse';
@@ -8,7 +9,7 @@ import { DeskHeading, DeskNotice, RegistrationDesk, RegistrationHatch } from '..
 import { pageMetadata } from '../../lib/metadata';
 import { site } from '../../lib/site';
 
-export const metadata = pageMetadata('/contact/', 'Contact', 'Ask Riverside Rovers about registration, come-and-try days, volunteering or sponsoring the club.');
+export const metadata = pageMetadata('/contact/', 'Contact', `Ask ${business.wordmark} about registration, come-and-try days, volunteering or sponsoring the club.`);
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
@@ -36,7 +37,7 @@ export default function ContactPage() {
           <li>For sponsorship, your business name and the package you’re interested in</li>
         </ul>
         <div className="grid gap-4 border-t border-line pt-4">
-          <div><PublicContacts/><p className="mt-1 text-sm text-muted">Call the registrar during clubhouse hours.</p><div className="mt-2 print-hide"><CopyEmail email={business.email}/></div></div>
+          <div><PublicContacts/>{business.phone && hasClubhouseHours && <p className="mt-1 text-sm text-muted">Call the registrar during clubhouse hours.</p>}<div className="mt-2 print-hide"><CopyEmail email={business.email}/></div></div>
           <GroundAddress/>
           <ClubhouseHours live/>
         </div>

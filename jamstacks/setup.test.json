@@ -1,0 +1,29 @@
+{
+  "domain": "manoa-kaimuki.example",
+  "values": {
+    "name": "Mānoa & Kaimukī Sports Club",
+    "description": "Youth leagues, adult rec play and open sessions in Honolulu. Explore practice schedules and meet the volunteers who bring the neighbourhood together.",
+    "headline": "Find your game",
+    "introduction": "Try a new sport, meet the neighbours & make this your season to play.",
+    "email": "registrar@manoa-kaimuki.example",
+    "phone": "+1 (808) 555-0147",
+    "address": {
+      "venueName": "Palolo Field",
+      "streetAddress": "1910A Palolo Avenue",
+      "addressLocality": "Honolulu",
+      "addressRegion": "HI",
+      "postalCode": "96816",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "13:00–18:30",
+      "tuesday": "",
+      "wednesday": "14:00–19:30",
+      "thursday": "",
+      "friday": "12:00–17:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "timeZone": "Pacific/Honolulu"
+  }
+}

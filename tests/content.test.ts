@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clubContent, validateClub } from '../content/validate.ts';
+import { fixtureDateTime } from '../lib/club-calendar.ts';
 import type { Fixture } from '../content/fixtures.ts';
 import { businessStructuredData, fixturesStructuredData, jsonLd } from '../lib/structured-data.ts';
 
@@ -51,7 +52,7 @@ test('season dates and hours fail with a date or weekday to fix', () => {
   assert.throws(() => validateClub({ ...clubContent, keyDates: [second, first, ...rest] }), /keyDates\.rego-opens: dates must be real and in ascending order/);
   assert.throws(() => validateClub({ ...clubContent, keyDates: [{ ...first, date: '2026-11-31' }, second, ...rest] }), /keyDates\.rego-opens: dates must be real/);
   assert.throws(() => validateClub({ ...clubContent, clubhouse: { ...clubContent.clubhouse, closes: clubContent.clubhouse.opens } }), /clubhouse\.opens\/closes: use real dates with opens before closes/);
-  assert.throws(() => validateClub({ ...clubContent, clubhouse: { ...clubContent.clubhouse, hours: clubContent.clubhouse.hours.map(entry => entry.day === 'Saturday' ? { ...entry, closes: '07:00' } : entry) } }), /hours: Saturday needs HH:MM opening before closing/);
+  assert.throws(() => validateClub({ ...clubContent, clubhouse: { ...clubContent.clubhouse, hours: clubContent.clubhouse.hours.map(entry => entry.day === 'Saturday' ? { ...entry, opens: '08:00', closes: '07:00' } : entry) } }), /hours: Saturday needs HH:MM opening before closing/);
   assert.throws(() => validateClub({ ...clubContent, season: { ...clubContent.season, kickoff: '2027-03-07' } }), /season\.kickoff: must match the earliest Round 1 fixture/);
 });
 
@@ -70,12 +71,20 @@ test('SportsClub and upcoming SportsEvent derive from club content and local tim
   const club = businessStructuredData();
   assert.equal(club['@type'], 'SportsClub');
   assert.equal(club.email, clubContent.business.email);
-  assert.equal(club.openingHoursSpecification.length, 5);
-  assert.equal(club.openingHoursSpecification[0].validFrom, clubContent.clubhouse.opens);
-  const events = fixturesStructuredData(new Date('2027-02-13T03:30:00Z'))['@graph'];
+  assert.equal(club.name, clubContent.business.name);
+  assert.equal(club.description, clubContent.business.description);
+  assert.equal(club.telephone, clubContent.business.telephone || undefined);
+  assert.equal(club.address?.streetAddress, clubContent.ground.streetAddress || undefined);
+  assert.equal(club.geo?.latitude, clubContent.ground.demo?.latitude);
+  const openDays = clubContent.clubhouse.hours.filter(day => day.opens);
+  assert.deepEqual(club.openingHoursSpecification?.map(entry => [entry.opens, entry.closes]), openDays.length ? openDays.map(day => [day.opens, day.closes]) : undefined);
+  if (openDays.length) assert.equal(club.openingHoursSpecification?.[0].validFrom, clubContent.clubhouse.opens);
+  const match = clubContent.fixtures.find(fixture => fixture.id === '2027-02-13-div1-men-bridgeview-athletic')!;
+  const localCutoff = fixtureDateTime({ ...match, kickoff: '13:30' });
+  const events = fixturesStructuredData(new Date(localCutoff))['@graph'];
   assert.equal(events[0]['@type'], 'SportsEvent');
   assert.equal(events[0].awayTeam.name, 'Bridgeview Athletic');
-  assert.equal(events[0].startDate, '2027-02-13T15:00:00+10:00');
+  assert.equal(events[0].startDate, fixtureDateTime(match));
   assert.equal(events.some(event => event.location.name === 'Hillcrest Courts'), false);
   assert.ok(events.some(event => event.homeTeam.name === 'Saltwater City' && event.awayTeam.name.includes('U13 Girls')));
 });

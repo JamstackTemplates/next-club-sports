@@ -90,7 +90,7 @@ function readFilters(): typeof initialFilters {
 }
 
 function FlipScore({ result }: { result: NonNullable<Fixture['result']> }) {
-  return <span className="inline-flex items-center gap-1" role="img" aria-label={`Rovers ${result.rovers}, opponent ${result.opponent}`}>
+  return <span className="inline-flex items-center gap-1" role="img" aria-label={`Club ${result.rovers}, opponent ${result.opponent}`}>
     <span className="score-flip numerals min-w-6 px-1 py-0.5 text-center text-xl text-[#fff3db]" aria-hidden="true">{result.rovers}</span>
     <span aria-hidden="true">–</span>
     <span className="score-flip numerals min-w-6 px-1 py-0.5 text-center text-xl text-[#fff3db]" aria-hidden="true">{result.opponent}</span>

@@ -31,17 +31,19 @@ npm start -- --port 3000
 ## Edit the club and season
 
 Page-specific copy lives in `app/page.tsx` and `app/<route>/page.tsx`, in reading order. For example,
-edit `<Hero.Lead>` on Home or `<PageHead.Introduction>` on Contact. Data below is shared across
+edit `headline` and `introduction` in `content/business.ts` for Home, or
+edit `<PageHead.Introduction>` on Contact. Data below is shared across
 pages. Keep IDs stable so team links, filter URLs and fixture anchors continue to work.
 
 | File | Fields to edit |
 | --- | --- |
-| `content/business.ts` | `name`, `wordmark`, metadata introduction, public `email`, display `phone`, and international dialling number. Update the public name and description in `site.config.json` too. |
-| `content/club.ts` | `ground` address, directions destination, ferry stop and coordinates, `club.founded`, and `honours` with stable IDs, years and optional details. |
+| `site.config.json` | Club name, search and social description, and the IANA time zone used for the season. |
+| `content/business.ts` | `headline`, `introduction`, `publicEmail` and optional `publicPhone`. Use international format for the dialling link. |
+| `content/club.ts` | `groundAddress` as six lines separated by `\n` in this order: venue, street, town, region, postal code, and two-letter country code. Keep blank lines for skipped fields, or use an empty string for no ground address. Return `null` from `getDemoGround()` when changing venue. This file also owns the sample honours. |
 | `content/divisions.ts` | Division IDs, age bounds and display label, allowed `ageBands`, sport, playing format and description. Netball allows multiple age bands. |
 | `content/teams.ts` | Team ID and division reference, filter `ageBand`, display `ageGroup`, gender, unique shirt number, training sessions, match day, coach and `spots` (`open`, `waitlist`, `full` or `trials`). Use a separate session for each training day. |
-| `content/fixtures.ts` | Match date and kick-off in Brisbane, `round` (`pre-season` or a numeric string), `teamId`, `opponent`, `venue` (`home` or `away`), `ground`, `status`, and optional `note` or `result`. |
-| `content/season.ts` | Season name, first Round 1 date and last round date, clubhouse opening and closing dates and seven weekday intervals, ordered `keyDates`, fee bands and discounts in AUD. |
+| `content/fixtures.ts` | Match date and kick-off in the club time zone, `round` (`pre-season` or a numeric string), `teamId`, `opponent`, `venue` (`home` or `away`), `ground`, `status`, and optional `note` or `result`. |
+| `content/season.ts` | Season name, first Round 1 date and last round date, clubhouse opening and closing dates and `clubhouseHours` (for example `Tu 16:30–21:00; Sa 07:30–18:00`, with closed days omitted), ordered `keyDates`, fee bands and discounts in AUD. |
 | `content/sponsors.ts` | Sponsor ID, name, tier, blurb, `since`, optional `supports` (team ID or `club`), and packages. Set a package's `priceAud` to `null` to show enquiry pricing. |
 | `content/navigation.ts` | Main navigation labels and routes. The sitemap uses the same route list. |
 
@@ -61,7 +63,7 @@ pages. Keep IDs stable so team links, filter URLs and fixture anchors continue t
 Use ISO dates (`YYYY-MM-DD`) and 24-hour times (`HH:MM`). Clubhouse hours are valid on both season
 boundary dates and on the listed weekdays, with closing times exclusive. Hours and training end on
 the same day. The browser refreshes next-fixture, registration and clubhouse displays every minute
-in `Australia/Brisbane`. The static HTML includes all teams, all fixture rows and the hours table.
+in the configured club time zone (the demo uses `Australia/Brisbane`). The static HTML includes all teams, all fixture rows and any configured hours.
 Rebuild the export after data changes. Fixture JSON-LD includes the scheduled events upcoming at
 build time.
 
@@ -129,7 +131,7 @@ PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run 
 npm start -- --base /preview --port 3000
 ```
 
-Tests cover content validation, Brisbane date boundaries, config and provisioning compatibility, embed
+Tests cover content validation, club-local date boundaries, config and provisioning compatibility, embed
 state and structured data. Typecheck uses Next's generated route types.
 When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
 sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.

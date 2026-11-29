@@ -6,7 +6,7 @@ import { SiteLink } from './site-link';
 type Copy = { children: ReactNode };
 
 /**
- * The matchday-programme cover: a full-bleed screenprint of Orleigh Park behind the headline.
+ * The matchday-programme cover: a full-bleed screenprint behind the headline.
  * Only the illustration for the active theme is downloaded, because each is a CSS background
  * chosen by the theme rules in app/tailwind.input.css (.hero-art).
  */
@@ -29,9 +29,9 @@ function HeroLayout({ children }: Copy) {
 function Kicker({ children }: Copy) {
   return <p className="hero-kicker mb-3 text-xs font-extrabold tracking-[.12em] uppercase sm:text-sm">{children}</p>;
 }
-function Heading({ children }: Copy) {
+function Heading({ children }: { children: string }) {
   return <>
-    <h1 id="hero-heading" className="hero-title display text-accent-ink">{children}</h1>
+    <h1 id="hero-heading" className={`hero-title display text-accent-ink ${children.length > 32 ? 'hero-title-long' : ''}`}>{children}</h1>
     <span aria-hidden="true" className="scarf-stripe mt-4 sm:mt-5"/>
   </>;
 }

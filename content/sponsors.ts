@@ -49,7 +49,7 @@ export const sponsors: readonly Sponsor[] = [
   },
   {
     id: "kingfisher-pharmacy", name: "Kingfisher Pharmacy", tier: "community", since: 2022, supports: "tadpoles-u7",
-    blurb: "Sunscreen at every Mini Rovers festival.",
+    blurb: "Sunscreen at every junior football festival.",
   },
   {
     id: "pelican-lane-pizza", name: "Pelican Lane Pizza", tier: "community", since: 2024, supports: "u13-girls",

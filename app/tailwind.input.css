@@ -212,7 +212,7 @@
 @media (prefers-color-scheme: dark) { :root:not(.light) .hero-art { background-image: var(--hero-dark-image); } }
 .hero-copy { position: relative; z-index: 2; }
 .hero-kicker { color: var(--sky-ink); }
-.hero-title { font-size: clamp(3.1rem, 14vw, 5.4rem); letter-spacing: -.045em; line-height: .92; text-shadow: .045em .045em 0 color-mix(in srgb, var(--sky) 45%, transparent); }
+.hero-title { font-size: clamp(3.1rem, 14vw, 5.4rem); letter-spacing: -.045em; line-height: .92; text-wrap: balance; overflow-wrap: anywhere; text-shadow: .045em .045em 0 color-mix(in srgb, var(--sky) 45%, transparent); }
 .button-lg { min-height: 3.25rem; padding-inline: 1.6rem; font-size: 1.06rem; box-shadow: 0 4px 0 color-mix(in srgb, var(--text) 22%, transparent); }
 .button-lg:active { translate: 0 2px; box-shadow: 0 2px 0 color-mix(in srgb, var(--text) 22%, transparent); }
 @media (max-width: 63.999rem) {
@@ -228,6 +228,8 @@
   .hero-title { font-size: clamp(4.8rem, 7.6vw, 8.25rem); }
   .hero-copy .hero-lead { max-width: 26rem; }
 }
+
+.hero-title.hero-title-long { font-size: clamp(2.25rem, 7vw, 4.8rem); }
 
 /* Club decorations: scarf stripe, pennant bunting, grass fringe, chalk pitch markings, ticket perforations. */
 .scarf-stripe {

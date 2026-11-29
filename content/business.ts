@@ -1,8 +1,22 @@
+import { site } from '../lib/site.ts';
+
+export const headline: string = "Riverside Rovers";
+export const introduction: string = "Claret, sky and the river. Football and netball for everyone from 5 to 75.";
+export const publicEmail: string = "hello@next-club-sports.jamstacks.net";
+export const publicPhone: string = "+61 7 3555 0142";
+
+export const isDemoClub = true;
+
+const wordmark = site.name.replace(/\s+sports club$/i, '');
+const initials = (wordmark.match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 2)
+  .map(word => [...word][0]).join('').toUpperCase();
+
 export const business = {
-  name: 'Riverside Rovers Sports Club',
-  wordmark: 'Riverside Rovers',
-  introduction: 'Riverside Rovers is a community football and netball club at Orleigh Park, Brisbane, with teams for ages 5 to 75. Fixtures, divisions, fees and 2027 registration.',
-  email: 'hello@next-club-sports.jamstacks.net',
-  phone: '(07) 3555 0142',
-  internationalPhone: '+61735550142',
-} as const;
+  name: site.name,
+  description: site.description || introduction,
+  wordmark,
+  initials,
+  email: publicEmail,
+  phone: publicPhone,
+  telephone: publicPhone.replace(/[^+\d]/g, ''),
+};

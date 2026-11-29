@@ -2,10 +2,11 @@ import { fixtures, type Fixture } from '../content/fixtures.ts';
 import { clubhouse, discounts, keyDates, season } from '../content/season.ts';
 import { site } from './site.ts';
 
-const timeZone = site.timeZone || 'Australia/Brisbane';
-const localClock = new Intl.DateTimeFormat('sv-SE', {
+export const clubTimeZone = site.timeZone || 'UTC';
+const clockFor = (timeZone: string) => new Intl.DateTimeFormat('sv-SE', {
   timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
+const localClock = clockFor(clubTimeZone);
 
 export function clubTime(now: Date) {
   const [date, time] = localClock.format(now).split(' ');
@@ -31,15 +32,22 @@ export function upcomingFixtures(now: Date, entries = scheduledFixtures) {
   return entries.filter(fixture => fixture.status === 'scheduled' && fixtureTimestamp(fixture) > cutoff);
 }
 
-export function fixtureDateTime(fixture: Fixture) {
+export function fixtureDateTime(fixture: Fixture, timeZone = clubTimeZone) {
+  const clock = timeZone === clubTimeZone ? localClock : clockFor(timeZone);
+  const localTimestamp = (instant: number) => clock.format(instant).replace(' ', 'T');
+  const offsetAt = (instant: number) => Date.parse(`${localTimestamp(instant)}:00Z`) - instant;
   const timestamp = fixtureTimestamp(fixture);
-  // Australia/Brisbane is UTC+10. Use the configured zone offset for reused templates.
-  const guess = new Date(`${timestamp}:00Z`);
-  const local = clubTime(guess);
-  const offset = (Date.parse(`${local.date}T${local.time}:00Z`) - guess.valueOf()) / 60_000;
+  const guess = Date.parse(`${timestamp}:00Z`);
+  const day = 86_400_000;
+  const before = guess - offsetAt(guess - day);
+  const after = guess - offsetAt(guess + day);
+  // On a clock change, use the first occurrence of a repeated time and move skipped times forward.
+  const instant = [before, after].find(candidate => localTimestamp(candidate) === timestamp)
+    ?? Math.max(before, after);
+  const offset = offsetAt(instant) / 60_000;
   const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0');
   const minutes = String(Math.abs(offset) % 60).padStart(2, '0');
-  return `${timestamp}:00${offset < 0 ? '-' : '+'}${hours}:${minutes}`;
+  return `${localTimestamp(instant)}:00${offset < 0 ? '-' : '+'}${hours}:${minutes}`;
 }
 
 export function fixtureFallback() {

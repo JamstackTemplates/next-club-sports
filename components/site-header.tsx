@@ -18,11 +18,11 @@ export function SiteHeader() {
   return <header className="masthead border-b border-line bg-surface">
     <div className="mast-knit h-1.5 bg-[#7a1e3a]" aria-hidden="true"/>
     <div className="wrap relative flex min-h-17 items-center justify-between gap-2 sm:min-h-20">
-      <SiteLink href="/" aria-label="Riverside Rovers home" markCurrent="page" className="flex shrink-0 items-center gap-2 no-underline hover:no-underline sm:gap-3">
-        <Crest small className="h-10 w-9 sm:h-11 sm:w-10"/>
-        <span className="display text-[.89rem] text-accent-ink sm:text-xl">{business.wordmark}</span>
+      <SiteLink href="/" aria-label={`${business.name} home`} markCurrent="page" className="flex min-w-0 items-center gap-2 no-underline hover:no-underline sm:gap-3">
+        <Crest small className="h-10 w-9 shrink-0 sm:h-11 sm:w-10"/>
+        <span className="display text-[.89rem] wrap-anywhere text-accent-ink sm:text-xl">{business.wordmark}</span>
       </SiteLink>
-      <div className="flex items-center gap-2 lg:gap-7">
+      <div className="flex shrink-0 items-center gap-2 lg:gap-7">
         <nav aria-label="Main" className="hidden items-center gap-5 text-sm font-extrabold tracking-wide uppercase lg:flex xl:gap-8"><NavLinks/></nav>
         <div className="print-hide flex items-center"><DarkModeToggle/></div>
         <details ref={disclosure} className="lg:hidden" onKeyDown={event => {

@@ -11,7 +11,7 @@ export function pageMetadata(path: string, title: string, description: string): 
     alternates: { canonical: url },
     openGraph: {
       type: 'website', siteName: business.name, title, description, url, locale: 'en_AU',
-      images: [{ url: image, width: 1200, height: 630, alt: 'Riverside Rovers club crest and scarf' }],
+      images: [{ url: image, width: 1200, height: 630, alt: 'Club colours and crest' }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   };

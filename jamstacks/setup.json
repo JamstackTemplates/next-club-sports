@@ -1,0 +1,389 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Club name",
+        "maxLength": 100,
+        "ui": {
+          "autocomplete": "organization"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Website description",
+        "maxLength": 300,
+        "description": "A short summary for search results and social previews."
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 300,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "description": "Use the international format for visitors calling from abroad.",
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Club ground address",
+        "description": "Add the home venue and postal address for directions and home fixtures.",
+        "additionalProperties": false,
+        "properties": {
+          "venueName": {
+            "type": "string",
+            "title": "Venue name",
+            "maxLength": 90
+          },
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-line1"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 70,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State or region",
+            "maxLength": 70,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postal code",
+            "maxLength": 16,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country"
+            }
+          }
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Seasonal clubhouse hours",
+        "description": "Enter times as HH:MM–HH:MM. Leave closed days blank.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 11,
+            "format": "office-hours"
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Club time zone",
+        "maxLength": 80,
+        "description": "Used for fixtures, registrations and clubhouse hours.",
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ]
+  },
+  "files": {
+    "content/business.ts": "e483ffa151dca04748c341529cf5808f38c096f74ef4c8dd1dcae802fceaeb15",
+    "content/club.ts": "ff0dc323d8a2dcc290f670a99804573a382b1fced50d09e8eb107d77a6aa0708",
+    "content/season.ts": "68d7e4f4bbe18cf1ed092b473fd18fb0b705235473412d661c2a5333ef1b5c97",
+    "site.config.json": "fb55ea9a87afcddf938d5e670278e7c7a5c89f3acc704635d1703d9801f18f66"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Riverside Rovers\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Claret, sky and the river. Football and netball for everyone from 5 to 75.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-club-sports.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+61 7 3555 0142\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/club.ts",
+      "find": "\"Orleigh Park\\n68 Hill End Terrace\\nWest End\\nQLD\\n4101\\nAU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<venueName>[^\\n]*)\\n(?<streetAddress>[^\\n]*)\\n(?<addressLocality>[^\\n]*)\\n(?<addressRegion>[^\\n]*)\\n(?<postalCode>[^\\n]*)\\n(?<addressCountry>[^\\n]*)",
+        "fields": {
+          "venueName": "venueName",
+          "streetAddress": "streetAddress",
+          "addressLocality": "addressLocality",
+          "addressRegion": "addressRegion",
+          "postalCode": "postalCode",
+          "addressCountry": "addressCountry"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.venueName"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.venueName",
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/season.ts",
+      "find": "\"Tu 16:30–21:00; We 18:00–21:00; Th 16:30–21:00; Sa 07:30–18:00; Su 08:00–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu (?<tuesday>[0-9:]+–[0-9:]+); We (?<wednesday>[0-9:]+–[0-9:]+); Th (?<thursday>[0-9:]+–[0-9:]+); Sa (?<saturday>[0-9:]+–[0-9:]+); Su (?<sunday>[0-9:]+–[0-9:]+)",
+        "fields": {
+          "tuesday": "tuesday",
+          "wednesday": "wednesday",
+          "thursday": "thursday",
+          "saturday": "saturday",
+          "sunday": "sunday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; ",
+        "unlessEmpty": [
+          "hours.monday",
+          "hours.tuesday",
+          "hours.wednesday",
+          "hours.thursday",
+          "hours.friday",
+          "hours.saturday",
+          "hours.sunday"
+        ],
+        "empty": ""
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name",
+        "headline",
+        "introduction",
+        "email",
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "export const isDemoClub = true;",
+      "replace": "export const isDemoClub = false;"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/club.ts",
+      "find": "return {\n    // Coordinates are for the public park. The club facilities are illustrative.\n    latitude: -27.490,\n    longitude: 152.999,\n    ferryStop: 'West End ferry terminal',\n    courts: 'Riverside Courts',\n    river: 'Brisbane River',\n    street: 'Hill End Terrace',\n  };",
+      "replace": "return null;"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Claret, sky and the river. Football and netball for everyone from 5 to 75.\"",
+      "format": "tsValue",
+      "replace": "Football and netball for everyone from 5 to 75. Come and find your team."
+    }
+  ]
+}

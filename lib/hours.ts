@@ -9,6 +9,25 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+const dayCodes = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  if (!schedule) return hours;
+  for (const entry of schedule.split('; ')) {
+    const [code, interval, extraToken] = entry.split(' ');
+    const index = dayCodes.indexOf(code);
+    if (index < 0 || hours[index].opens !== undefined || !interval || extraToken !== undefined) {
+      throw new Error(`hours: invalid or duplicate entry "${entry}"`);
+    }
+    const [opens, closes, extra] = interval.split('–');
+    if (extra !== undefined) throw new Error(`hours: invalid interval "${interval}"`);
+    hours[index] = { day: DAYS[index], opens, closes };
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 export function validateHours(hours: readonly OpeningHours[]): void {

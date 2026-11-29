@@ -73,17 +73,20 @@ light/dark captures after a fresh normal build and run node --test jamstacks/con
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
 
-## Riverside Rovers content ownership
+## Club content ownership
 
-- `content/business.ts` owns the public club name and contact details. Keep the public name and
-  description in sync with `site.config.json`. `content/club.ts` owns the ground and honours.
+- `site.config.json` owns the public name, description and time zone. The header wordmark and crest
+  initials derive from the name. The setup literals for the hero headline, introduction and contact
+  details live in `content/business.ts`. The ground address literal lives in `content/club.ts` and
+  the weekly clubhouse hours literal in `content/season.ts`. Refresh the reviewed hashes in
+  `jamstacks/setup.json` and `jamstacks/config.json` after editing these source files.
 - `content/divisions.ts` and `content/teams.ts` own division affiliations, training and team spots.
   `content/fixtures.ts` owns kickoff, venue, status, scores and postponement notes. See the README's
   result and availability edit for the owner workflow.
 - `content/season.ts` owns the registration dates, seasonal clubhouse hours, fees and discounts.
   `content/sponsors.ts` owns sponsor tiers, supported teams and package prices.
 - `content/validate.ts` validates the collections at build time. `lib/club-calendar.ts` supplies the
-  Brisbane-time behaviour, and `lib/structured-data.ts` builds the club and fixture schema.
+  club-local time behaviour, and `lib/structured-data.ts` builds the club and fixture schema.
 - `components/club-art.tsx` and `components/programme-art.tsx` own the inline illustrations.
   `content/navigation.ts` owns the shared navigation and sitemap route list.
 

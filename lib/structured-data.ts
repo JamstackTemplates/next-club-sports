@@ -1,39 +1,44 @@
-import { business } from '../content/business.ts';
+import { business, isDemoClub } from '../content/business.ts';
 import { club, ground } from '../content/club.ts';
-import { clubhouse } from '../content/season.ts';
+import { clubhouse, hasClubhouseHours } from '../content/season.ts';
 import { teams } from '../content/teams.ts';
 import { fixtureDateTime, upcomingFixtures } from './club-calendar.ts';
 import { absoluteUrl } from './paths.ts';
 
 function clubAddress() {
+  if (!ground.townLine && !ground.streetAddress && !ground.country) return undefined;
   return {
     '@type': 'PostalAddress',
-    streetAddress: ground.name,
-    addressLocality: ground.locality,
-    addressRegion: ground.region,
-    postalCode: ground.postcode,
-    addressCountry: ground.country,
+    ...(ground.streetAddress && { streetAddress: ground.streetAddress }),
+    ...(ground.locality && { addressLocality: ground.locality }),
+    ...(ground.region && { addressRegion: ground.region }),
+    ...(ground.postcode && { postalCode: ground.postcode }),
+    ...(ground.country && { addressCountry: ground.country }),
   };
 }
 
 export function businessStructuredData() {
+  const address = clubAddress();
   return {
     '@context': 'https://schema.org', '@type': 'SportsClub',
     '@id': absoluteUrl('/#club'),
     url: absoluteUrl('/'),
-    name: business.name, description: business.introduction,
-    foundingDate: String(club.founded),
-    email: business.email, telephone: business.internationalPhone,
-    address: clubAddress(),
-    geo: { '@type': 'GeoCoordinates', latitude: ground.latitude, longitude: ground.longitude },
-    openingHoursSpecification: clubhouse.hours.flatMap(day => day.opens && day.closes ? [{
-      '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day.day}`,
-      opens: day.opens, closes: day.closes, validFrom: clubhouse.opens, validThrough: clubhouse.closes,
-    }] : []),
+    name: business.name, description: business.description, email: business.email,
+    ...(isDemoClub ? { foundingDate: String(club.founded) } : {}),
+    ...(business.telephone && { telephone: business.telephone }),
+    ...(address && { address }),
+    ...(ground.demo && { geo: { '@type': 'GeoCoordinates', latitude: ground.demo.latitude, longitude: ground.demo.longitude } }),
+    ...(hasClubhouseHours && {
+      openingHoursSpecification: clubhouse.hours.flatMap(day => day.opens && day.closes ? [{
+        '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day.day}`,
+        opens: day.opens, closes: day.closes, validFrom: clubhouse.opens, validThrough: clubhouse.closes,
+      }] : []),
+    }),
   };
 }
 
 export function fixturesStructuredData(now: Date) {
+  const address = clubAddress();
   return {
     '@context': 'https://schema.org',
     '@graph': upcomingFixtures(now).map(fixture => {
@@ -46,7 +51,7 @@ export function fixturesStructuredData(now: Date) {
         '@type': 'SportsEvent', '@id': url, url,
         name: `${rovers.name} v ${opponent.name}`, startDate: fixtureDateTime(fixture),
         eventStatus: 'https://schema.org/EventScheduled',
-        location: { '@type': 'Place', name: fixture.ground, ...(home ? { address: clubAddress() } : {}) },
+        location: { '@type': 'Place', name: fixture.ground, ...(home && address && { address }) },
         homeTeam: home ? rovers : opponent, awayTeam: home ? opponent : rovers,
       };
     }),

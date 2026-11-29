@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react';
+import { business, isDemoClub } from '../content/business';
+import { club } from '../content/club';
 
 export function Crest({ small = false, className }: { small?: boolean; className?: string }) {
   return <svg viewBox={small ? '0 0 84 92' : '0 0 100 111'} aria-hidden="true" className={className}>
@@ -6,10 +8,10 @@ export function Crest({ small = false, className }: { small?: boolean; className
       <path d="M15 9 50 4 85 9v40c0 24-13 38-35 46-22-8-35-22-35-46Z" fill="#f7ecd2"/>
       <path d="m20 14 30-5 30 5v35c0 20-11 33-30 40-19-7-30-20-30-40Z" fill="#7a1e3a"/>
       <path d="M20 46c13-3 18 6 30 5 11-1 17-9 30-7v12c-12-2-19 6-30 7-12 1-17-7-28-5Z" fill={small ? '#f7ecd2' : '#77bada'}/>
-      <path d="M30 42V22h11l6 4v7l-6 3h-9m7 0 8 8m3-5V19h11l6 4v7l-6 3h-9m7 0 8 8" fill="none" stroke="#f7ecd2" strokeWidth="2.8" strokeLinecap="square"/>
+      <text x="50" y="40" textAnchor="middle" fill="#f7ecd2" stroke="none" fontFamily="Graduate" fontSize="25">{business.initials}</text>
       <circle cx="50" cy="73" r="9" fill="#f7ecd2"/>
       <path d="m50 69 4 2-1 5h-6l-1-5Zm0 0v-5m4 7 5-1m-6 6 2 4m-8-4-3 3m2-8-5-1" fill="#261e22" strokeWidth="1.2"/>
-      {!small && <><path d="m6 87 15-3 5 7h48l5-7 15 3-7 7 7 7-19 1-2-5H27l-2 5-19-1 7-7Z" fill="#e6c585"/><path d="M17 87q33 9 66 0v14q-33 9-66 0Z" fill="#fbedd0"/><text x="50" y="99" textAnchor="middle" fill="#261e22" stroke="none" fontFamily="Graduate" fontSize="8">EST. 1974</text></>}
+      {!small && <><path d="m6 87 15-3 5 7h48l5-7 15 3-7 7 7 7-19 1-2-5H27l-2 5-19-1 7-7Z" fill="#e6c585"/><path d="M17 87q33 9 66 0v14q-33 9-66 0Z" fill="#fbedd0"/><text x="50" y="99" textAnchor="middle" fill="#261e22" stroke="none" fontFamily="Graduate" fontSize="8">{isDemoClub ? `EST. ${club.founded}` : business.initials}</text></>}
     </g>
   </svg>;
 }
@@ -43,7 +45,7 @@ export function Scarf({ variant, className }: { variant: ScarfVariant; className
     <g clipPath={`url(#${id})`}>
       {upright ? <path d="M19 44h120v35H19zm0 147h120v35H19z" fill="#80bcdf"/> : <path d="M65 0h49v133H65zm56 0h14v133h-14zm475 0h14v133h-14zm21 0h52v133h-52z" fill="#80bcdf"/>}
       <path d={upright ? 'M0 77h142v7H0zm0 108h142v7H0z' : 'M111 0h9v130h-9zm499 0h9v130h-9z'} fill="#f7e8c8"/>
-      <text x={upright ? 75 : 372} y={upright ? 119 : wide ? 52 : variant === 'tangle' ? 78 : 82} transform={upright ? 'rotate(85 75 119)' : variant === 'tangle' ? 'rotate(8 372 78)' : undefined} fill="#fff0d2" fontFamily="Graduate" fontSize={upright ? 11 : wide ? 20 : 31} letterSpacing={upright ? 1 : 4} textAnchor="middle">RIVERSIDE ROVERS</text>
+      <text x={upright ? 75 : 372} y={upright ? 119 : wide ? 52 : variant === 'tangle' ? 78 : 82} transform={upright ? 'rotate(85 75 119)' : variant === 'tangle' ? 'rotate(8 372 78)' : undefined} fill="#fff0d2" fontFamily="Graduate" fontSize={upright ? 11 : wide ? 20 : 31} letterSpacing={upright ? 1 : 4} textAnchor="middle" textLength={business.wordmark.length > 18 ? (upright ? 145 : 430) : undefined} lengthAdjust="spacingAndGlyphs">{business.wordmark.toUpperCase()}</text>
       <path d={path} fill={`url(#${id}knit)`}/>
     </g>
   </svg>;

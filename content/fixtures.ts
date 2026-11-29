@@ -1,5 +1,7 @@
 export const fixtureStatuses = ['scheduled', 'postponed', 'cancelled', 'played'] as const;
 export const fixtureVenues = ['home', 'away'] as const;
+import { homeGround } from './club.ts';
+
 export interface Fixture {
   id: string;
   round: string;
@@ -19,7 +21,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-02-13-div1-men-bridgeview-athletic", round: "pre-season",
     date: "2027-02-13", kickoff: "15:00",
     teamId: "div1-men", opponent: "Bridgeview Athletic",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
   {
@@ -40,7 +42,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-02-20-u15-boys-kingfisher-point-fc", round: "pre-season",
     date: "2027-02-20", kickoff: "10:00",
     teamId: "u15-boys", opponent: "Kingfisher Point FC",
-    venue: "home", ground: "Orleigh Park, Pitch 2",
+    venue: "home", ground: homeGround('Pitch 2'),
     status: "scheduled",
   },
 
@@ -48,7 +50,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-06-u13-girls-hillcrest-harriers", round: "1",
     date: "2027-03-06", kickoff: "09:30",
     teamId: "u13-girls", opponent: "Hillcrest Harriers",
-    venue: "home", ground: "Orleigh Park, Pitch 2",
+    venue: "home", ground: homeGround('Pitch 2'),
     status: "scheduled",
   },
   {
@@ -62,14 +64,14 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-06-netball-open-saltwater-city", round: "1",
     date: "2027-03-06", kickoff: "11:00",
     teamId: "netball-open", opponent: "Saltwater City",
-    venue: "home", ground: "Riverside Courts, Court 1",
+    venue: "home", ground: homeGround('Court 1', true),
     status: "scheduled",
   },
   {
     id: "2027-03-06-div4-men-kingfisher-point-fc", round: "1",
     date: "2027-03-06", kickoff: "13:00",
     teamId: "div4-men", opponent: "Kingfisher Point FC",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
   {
@@ -83,7 +85,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-06-div1-men-kingfisher-point-fc", round: "1",
     date: "2027-03-06", kickoff: "15:00",
     teamId: "div1-men", opponent: "Kingfisher Point FC",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
   {
@@ -105,7 +107,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-13-u15-boys-kingfisher-point-fc", round: "2",
     date: "2027-03-13", kickoff: "10:30",
     teamId: "u15-boys", opponent: "Kingfisher Point FC",
-    venue: "home", ground: "Orleigh Park, Pitch 2",
+    venue: "home", ground: homeGround('Pitch 2'),
     status: "scheduled",
   },
   {
@@ -120,7 +122,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-13-women-div2-ironbark-united", round: "2",
     date: "2027-03-13", kickoff: "15:00",
     teamId: "women-div2", opponent: "Ironbark United",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
   {
@@ -134,7 +136,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-14-masters-o35-ironbark-united", round: "2",
     date: "2027-03-14", kickoff: "09:00",
     teamId: "masters-o35", opponent: "Ironbark United",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
 
@@ -142,7 +144,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-20-div4-men-hillcrest-harriers", round: "3",
     date: "2027-03-20", kickoff: "13:00",
     teamId: "div4-men", opponent: "Hillcrest Harriers",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
   {
@@ -156,7 +158,7 @@ export const fixtures: readonly Fixture[] = [
     id: "2027-03-20-div1-men-hillcrest-harriers", round: "3",
     date: "2027-03-20", kickoff: "15:00",
     teamId: "div1-men", opponent: "Hillcrest Harriers",
-    venue: "home", ground: "Orleigh Park, Pitch 1",
+    venue: "home", ground: homeGround('Pitch 1'),
     status: "scheduled",
   },
 ];

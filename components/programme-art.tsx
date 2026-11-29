@@ -1,7 +1,9 @@
 import { useId } from 'react';
+import { business } from '../content/business';
+import type { DemoGround } from '../content/club';
 import { Crest, Scarf } from './club-art';
 
-export function KitShirt({ number = 7, name = 'Rovers', variant = 'shirt', className }: {
+export function KitShirt({ number = 7, name = business.initials, variant = 'shirt', className }: {
   number?: number; name?: string; variant?: 'shirt' | 'netball' | 'walking'; className?: string;
 }) {
   const id = useId();
@@ -40,7 +42,7 @@ export function TrophyCabinet() {
       </g>
       <path d="m136 98 44 0m-28 7 4 24m127-11 4 9 10 2-7 7 1 10-7-5-9 5 2-10-7-7 10-2Z" fill="#fff0ad" stroke="#99743f" strokeWidth="1.5"/>
       <path d="M115 206h107v8H115Z" fill="#cda66c"/><path d="m126 214 88 0-42 65Z" fill="#7a1e3a"/><path d="M131 220h74l-33 50Z" fill="none" stroke="#8ec5dd"/>
-      <text x="169" y="239" fill="#ffe8a7" stroke="none" textAnchor="middle" fontFamily="Graduate" fontSize="11">ROVERS</text>
+      <text x="169" y="239" fill="#ffe8a7" stroke="none" textAnchor="middle" fontFamily="Graduate" fontSize="11">{business.initials}</text>
       <path d="m287 202 17 51h10l14-51h-11l-9 31-9-31Z" fill="#7ab5d6"/><circle cx="309" cy="264" r="16" fill="#dca74f"/><circle cx="309" cy="264" r="11" fill="#f1cf7d"/>
       <path d="M65 60h167v252H65Zm170 0h166v252H235Z" fill="#9dd3e2" fillOpacity=".08" stroke="#986141"/>
       <path d="m80 142 47-69m-47 98 62-94m106 67 49-71m-49 101 65-95" stroke="#ddecdb" strokeWidth="4" opacity=".26" fill="none"/>
@@ -49,9 +51,9 @@ export function TrophyCabinet() {
   </svg>;
 }
 
-export function GroundMap() {
+export function GroundMap({ riversideGround }: { riversideGround: DemoGround }) {
   const id = useId();
-  return <svg className="art block w-full" viewBox="0 0 760 440" role="img" aria-label="Schematic map: the clubhouse is beside Pitch 1, Pitches 2 and 3 sit along Hill End Terrace, and the Riverside Courts are at the northern end near the West End CityCat stop.">
+  return <svg className="art block w-full" viewBox="0 0 760 440" role="img" aria-label={`Schematic map: the clubhouse is beside Pitch 1, Pitches 2 and 3 are along ${riversideGround.street}, and the ${riversideGround.courts} are near the ${riversideGround.ferryStop}.`}>
     <defs><pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#1d2d2c" opacity=".3"/></pattern></defs>
     <path d="M1 1h758v438H1Z" fill="#356748" stroke="#263633" strokeWidth="2"/>
     <path d="M0 0h145q14 68-7 116-30 73 43 132t27 192H0Z" fill="var(--art-river)" stroke="#1e393e" strokeWidth="3"/>
@@ -60,8 +62,8 @@ export function GroundMap() {
     <path d="M166 0q14 76-10 128-24 53 46 116 75 62 26 196m465-438-25 227 16 213" fill="none" stroke="#6f6955" strokeDasharray="6 6" strokeWidth="1"/>
     <path d="M50 32q30 70-3 105t24 100q41 55 14 126m-54-82q37 61 2 109" fill="none" stroke="#a6cfe3" strokeWidth="2"/>
     <g fontFamily="Graduate" fontSize="20" fill="#fff2d5" textAnchor="middle">
-      <text x="67" y="237" transform="rotate(-90 67 237)" letterSpacing="2">BRISBANE RIVER</text>
-      <text x="701" y="180" transform="rotate(90 701 180)" fontSize="14">HILL END TERRACE</text>
+      <text x="67" y="237" transform="rotate(-90 67 237)" letterSpacing="2">{riversideGround.river.toUpperCase()}</text>
+      <text x="701" y="180" transform="rotate(90 701 180)" fontSize="14">{riversideGround.street.toUpperCase()}</text>
       {[{ x: 272, y: 126, n: 1 }, { x: 485, y: 126, n: 2 }, { x: 305, y: 281, n: 3 }].map(({x,y,n}) => <g transform={`translate(${x} ${y})`} key={n}>
         <path d="M0 0h158v110H0Z" fill="#467952" stroke="#f9edc8" strokeWidth="2"/>
         <path d="M13 10h132v90H13Zm66 0v90M13 35h18v40H13m132-40h-18v40h18" fill="none" stroke="#deebce" strokeWidth="1.4"/>
@@ -70,7 +72,7 @@ export function GroundMap() {
       </g>)}
       <path d="M434 31h165v60H434Z" fill="#674351" stroke="#f9edc8" strokeWidth="2"/>
       <path d="M447 39h139v44H447Zm70 0v44" fill="none" stroke="#f9edc8" strokeWidth="1.5"/>
-      <text x="513" y="69" fontSize="15" stroke="#674351" strokeWidth="5" paintOrder="stroke">RIVERSIDE COURTS</text>
+      <text x="513" y="69" fontSize="15" stroke="#674351" strokeWidth="5" paintOrder="stroke">{riversideGround.courts.toUpperCase()}</text>
       <path d="m108 51 79 26-5 19-80-26Z" fill="#e8d4a5" stroke="#263633" strokeWidth="2"/>
       <text x="271" y="62" fontSize="17">CITYCAT STOP</text><path d="M210 66 181 77" stroke="#fff2d5" strokeWidth="2"/>
       <path d="M228 240h104v34H228Z" fill="#7a1e3a" stroke="#f9edc8" strokeWidth="2"/><text x="280" y="262" fontSize="13">CLUBHOUSE</text>
@@ -90,7 +92,7 @@ export function MiniScoreboard() {
 export function MiniHoarding() {
   return <svg className="art w-full" viewBox="0 0 180 105" aria-hidden="true">
     <g stroke="#29222a" strokeWidth="2.4"><path d="M21 65h9v30h-9Zm129 0h9v30h-9Z" fill="#a57252"/><path d="M8 14h164v60H8Z" fill="#e6bf75"/><path d="M15 20h150v48H15Z" fill="#7a1e3a"/><path d="M3 94h174" stroke="#426a48" strokeWidth="5"/></g>
-    <text x="90" y="51" textAnchor="middle" fill="#f6e7c6" fontFamily="Graduate" fontSize="15">UP THE ROVERS</text>
+    <text x="90" y="51" textAnchor="middle" fill="#f6e7c6" fontFamily="Graduate" fontSize="15">{business.initials}</text>
   </svg>;
 }
 

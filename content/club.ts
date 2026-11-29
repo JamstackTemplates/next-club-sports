@@ -1,15 +1,44 @@
+export const groundAddress: string = "Orleigh Park\n68 Hill End Terrace\nWest End\nQLD\n4101\nAU";
+
+export interface DemoGround {
+  latitude: number;
+  longitude: number;
+  ferryStop: string;
+  courts: string;
+  river: string;
+  street: string;
+}
+
+function getDemoGround(): DemoGround | null {
+  return {
+    // Coordinates are for the public park. The club facilities are illustrative.
+    latitude: -27.490,
+    longitude: 152.999,
+    ferryStop: 'West End ferry terminal',
+    courts: 'Riverside Courts',
+    river: 'Brisbane River',
+    street: 'Hill End Terrace',
+  };
+}
+
+const [venue = '', streetAddress = '', locality = '', region = '', postcode = '', country = ''] = groundAddress.split('\n');
+const townLine = [locality, region, postcode].filter(Boolean).join(' ');
+
 export const ground = {
-  name: 'Orleigh Park',
-  locality: 'Hill End',
-  region: 'QLD',
-  postcode: '4101',
-  country: 'AU',
-  // Coordinates are for the public park. The club facilities in this demo are illustrative.
-  latitude: -27.490,
-  longitude: 152.999,
-  cityCat: 'West End ferry terminal',
-  mapAddress: 'Orleigh Park, 68 Hill End Terrace, West End QLD 4101',
+  venue,
+  streetAddress,
+  locality,
+  region,
+  postcode,
+  country,
+  townLine,
+  mapAddress: [venue, streetAddress, townLine, country].filter(Boolean).join(', '),
+  demo: getDemoGround(),
 };
+
+export function homeGround(facility: string, court = false) {
+  return [court ? ground.demo?.courts ?? ground.venue : ground.venue, facility].filter(Boolean).join(', ');
+}
 
 export const club = { founded: 1974 };
 

@@ -14,7 +14,7 @@ export interface Division {
 
 export const divisions: readonly Division[] = [
   {
-    id: "mini-rovers", name: "Mini Rovers", ages: "5–11",
+    id: "mini-rovers", name: "Junior Football", ages: "5–11",
     minAge: 5, maxAge: 11, ageBands: ["kids"], code: "football",
     format: "4v4 to 9v9",
     blurb: "First touches, small goals, no scores, no ladders, lots of oranges at half-time.",
@@ -47,7 +47,7 @@ export const divisions: readonly Division[] = [
     id: "netball", name: "Netball", ages: "9+",
     minAge: 9, maxAge: null, ageBands: ["kids", "teens", "adults"], code: "netball",
     format: "7-a-side",
-    blurb: "Junior skills sessions and open Saturday netball on the Riverside Courts.",
+    blurb: "Junior skills sessions and open Saturday netball at the club courts.",
   },
   {
     id: "walking", name: "Walking Football", ages: "50+",
